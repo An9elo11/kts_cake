@@ -1,0 +1,589 @@
+<!DOCTYPE HTML>
+<!--
+	Telephasic by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>KT's Cake</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+
+    <style>
+      /* Overlay flouté */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(6px);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .modal-overlay.active {
+        display: flex;
+      }
+
+      /* Boîte du pop-up */
+      .modal-box {
+        background: #fff;
+        border-radius: 12px;
+        padding: 2em 2.5em;
+        max-width: 480px;
+        width: 90%;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        position: relative;
+        text-align: center;
+      }
+
+      .modal-box h3 {
+        margin-top: 0;
+        color: #f08c89;
+      }
+
+      .modal-box p {
+        color: #555;
+        line-height: 1.6;
+      }
+
+      /* Bouton fermer */
+      .modal-close {
+        position: absolute;
+        top: 0.75em;
+        right: 1em;
+        font-size: 1.4em;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #aaa;
+      }
+
+      .modal-close:hover {
+        color: #333;
+      }
+    </style>
+	</head>
+	<body class="homepage is-preload">
+		<div id="page-wrapper">
+
+			<!-- Header -->
+				<div id="header-wrapper">
+					<div id="header" class="container">
+
+						<!-- Logo -->
+							<h1 id="logo"><a href="index.html">Kt's Cake</a></h1>
+
+						<!-- Nav>
+							<nav-- id="nav">
+								<ul>
+									<li>
+										<a href="#">Dropdown</a>
+										<ul>
+											<li><a href="#">Lorem ipsum dolor</a></li>
+											<li><a href="#">Magna phasellus</a></li>
+											<li><a href="#">Etiam dolore nisl</a></li>
+											<li>
+												<a href="#">Phasellus consequat</a>
+												<ul>
+													<li><a href="#">Lorem ipsum dolor</a></li>
+													<li><a href="#">Phasellus consequat</a></li>
+													<li><a href="#">Magna phasellus</a></li>
+													<li><a href="#">Etiam dolore nisl</a></li>
+												</ul>
+											</li>
+											<li><a href="#">Veroeros feugiat</a></li>
+										</ul>
+									</li>
+									<li><a href="left-sidebar.html">Left Sidebar</a></li>
+									<li class="break"><a href="right-sidebar.html">Right Sidebar</a></li>
+									<li><a href="no-sidebar.html">No Sidebar</a></li>
+								</ul>
+							</nav-->
+
+					</div>
+
+					<!-- Hero -->
+						<section id="hero" class="container">
+							<header>
+								<h2>KT's Cake</h2>
+							</header>
+
+              <!--p>Designed and built by <a href="http://twitter.com/ajlkn">AJ</a> and released for free under
+							<br />
+							the <a href="http://html5up.net/license">Creative Commons Attribution 3.0 license</a>.</p>
+							<ul class="actions">
+								<li><a href="#" class="button">Get this party started</a></li>
+							</ul-->
+						</section>
+
+				</div>
+
+			<!-- Features 1 -->
+				<div class="wrapper">
+					<div class="container">
+						<div class="row">
+							<section class="col-6 col-12-narrower feature">
+								<div class="image-wrapper first">
+									<a href="#" class="image featured first"><img src="img/gateau.AVIF" alt="" /></a>
+								</div>
+								<header>
+									<h2>Birthday Cake</h2>
+								</header>
+								<ul class="actions">
+									<li><a href="#" class="button">Réserver</a></li>
+								</ul>
+							</section>
+              <section class="col-6 col-12-narrower feature">
+                <div class="image-wrapper first">
+                  <a href="#" class="image featured first"><img src="img/crepes.AVIF" alt="" /></a>
+                </div>
+                <header>
+                  <h2>Crêpes</h2>
+                </header>
+                <ul class="actions">
+                  <li><a href="#" class="button">Réserver</a></li>
+                </ul>
+              </section>
+              <section class="col-6 col-12-narrower feature">
+                <div class="image-wrapper first">
+                  <a href="#" class="image featured first"><img src="img/quatre-quarts.PNG" alt="" /></a>
+                </div>
+                <header>
+                  <h2>Quatre-quarts</h2>
+                </header>
+                <ul class="actions">
+                  <li><a href="#" class="button">Réserver</a></li>
+                </ul>
+              </section>
+              <section class="col-6 col-12-narrower feature">
+                <div class="image-wrapper first">
+                  <a href="#" class="image featured first"><img src="img/boissons.PNG" alt="" /></a>
+                </div>
+                <header>
+                  <h2>Boissons</h2>
+                </header>
+                <ul class="actions">
+                  <li><a href="#" class="button">Réserver</a></li>
+                </ul>
+              </section>
+              <section class="col-6 col-12-narrower feature">
+                <div class="image-wrapper first">
+                  <a href="#" class="image featured first"><img src="img/beignes.PNG" alt="" /></a>
+                </div>
+                <header>
+                  <h2>Beignes</h2>
+                </header>
+                <ul class="actions">
+                  <li><a href="#" class="button">Réserver</a></li>
+                </ul>
+              </section>
+              <section class="col-6 col-12-narrower feature">
+                <div class="image-wrapper first">
+                  <a href="#" class="image featured first"><img src="img/Mignardises-salées.PNG" alt="" /></a>
+                </div>
+                <header>
+                  <h2>Mignardises salées</h2>
+                </header>
+                <ul class="actions">
+                  <li><a href="#" class="button">Réserver</a></li>
+                </ul>
+              </section>
+						</div>
+					</div>
+				</div>
+
+			<!-- Promo >
+				<div id="promo-wrapper">
+					<section id="promo">
+						<h2>Neque semper magna et lorem ipsum adipiscing</h2>
+						<a href="#" class="button">Breach the thresholds</a>
+					</section>
+				</div-->
+
+			<!-- Features 2>
+				<div-- class="wrapper">
+					<section class="container">
+						<header class="major">
+							<h2>Sed magna consequat lorem curabitur tempus</h2>
+							<p>Elit aliquam vulputate egestas euismod nunc semper vehicula lorem blandit</p>
+						</header>
+						<div class="row features">
+							<section class="col-4 col-12-narrower feature">
+								<div class="image-wrapper first">
+									<a href="#" class="image featured"><img src="images/pic03.jpg" alt="" /></a>
+								</div>
+								<p>Lorem ipsum dolor sit amet consectetur et sed adipiscing elit. Curabitur
+								vel sem sit dolor neque semper magna lorem ipsum.</p>
+							</section>
+							<section class="col-4 col-12-narrower feature">
+								<div class="image-wrapper">
+									<a href="#" class="image featured"><img src="images/pic04.jpg" alt="" /></a>
+								</div>
+								<p>Lorem ipsum dolor sit amet consectetur et sed adipiscing elit. Curabitur
+								vel sem sit dolor neque semper magna lorem ipsum.</p>
+							</section>
+							<section class="col-4 col-12-narrower feature">
+								<div class="image-wrapper">
+									<a href="#" class="image featured"><img src="images/pic05.jpg" alt="" /></a>
+								</div>
+								<p>Lorem ipsum dolor sit amet consectetur et sed adipiscing elit. Curabitur
+								vel sem sit dolor neque semper magna lorem ipsum.</p>
+							</section>
+						</div>
+						<ul class="actions major">
+							<li><a href="#" class="button">Elevate my awareness</a></li>
+						</ul>
+					</section>
+				</div-->
+
+			<!-- Footer-->
+				<div id="footer-wrapper">
+					<!--div id="footer" class="container">
+						<header class="major">
+							<h2>Euismod aliquam vehicula lorem</h2>
+							<p>Lorem ipsum dolor sit amet consectetur et sed adipiscing elit. Curabitur vel sem sit<br />
+							dolor neque semper magna lorem ipsum feugiat veroeros lorem ipsum dolore.</p>
+						</header>
+						<div class="row">
+							<section class="col-6 col-12-narrower">
+								<form method="post" action="#">
+									<div class="row gtr-50">
+										<div class="col-6 col-12-mobile">
+											<input name="name" placeholder="Name" type="text" />
+										</div>
+										<div class="col-6 col-12-mobile">
+											<input name="email" placeholder="Email" type="text" />
+										</div>
+										<div class="col-12">
+											<textarea name="message" placeholder="Message"></textarea>
+										</div>
+										<div class="col-12">
+											<ul class="actions">
+												<li><input type="submit" value="Send Message" /></li>
+												<li><input type="reset" value="Clear form" /></li>
+											</ul>
+										</div>
+									</div>
+								</form>
+							</section>
+							<section class="col-6 col-12-narrower">
+								<div class="row gtr-0">
+									<ul class="divided icons col-6 col-12-mobile">
+										<li class="icon brands fa-twitter"><a href="#"><span class="extra">twitter.com/</span>untitled</a></li>
+										<li class="icon brands fa-facebook-f"><a href="#"><span class="extra">facebook.com/</span>untitled</a></li>
+										<li class="icon brands fa-dribbble"><a href="#"><span class="extra">dribbble.com/</span>untitled</a></li>
+									</ul>
+									<ul class="divided icons col-6 col-12-mobile">
+										<li class="icon brands fa-instagram"><a href="#"><span class="extra">instagram.com/</span>untitled</a></li>
+										<li class="icon brands fa-youtube"><a href="#"><span class="extra">youtube.com/</span>untitled</a></li>
+										<li class="icon brands fa-pinterest"><a href="#"><span class="extra">pinterest.com/</span>untitled</a></li>
+									</ul>
+								</div>
+							</section>
+						</div>
+					</div-->
+					<div id="copyright" class="container">
+						<ul class="menu">
+							<li>&copy; KT's Cake. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a> created by : <a href="https://creactivity.netlify.app/">Creactivity</a></li>
+						</ul>
+					</div>
+				</div>
+
+		</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.dropotron.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal">
+      <div class="modal-box">
+        <button class="modal-close" id="modal-close">&times;</button>
+        <h3 id="modal-title">Réserver</h3>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <script>
+      const categories = {
+        "Birthday Cake": [],
+        "Crêpes": ["Crêpe nature - 20$", "Crêpe au chocolat - 20$ + 2$ topping"],
+        "Quatre-quarts": ["Nature - 12 parts - 25$", "Marbré - 12 parts 30$", "Chocolat - 12 parts - 30$"],
+        "Boissons": ["Bissap - 15$", "Gingembre - 15$"],
+        "Beignes": ["Beigne sucrée - 6 Beignes - 30$", "Beigne farine + haricot - 1 plat/personnes - 30$"],
+        "Mignardises salées": []
+      };
+
+      const produitsAvecFormulaire = ["Birthday Cake", "Mignardises salées"];
+
+      function creerBoutonsChoix(nom, options) {
+        return `
+      <div id="groupe-${nom}" style="display:flex; flex-wrap:wrap; gap:0.4em;">
+        ${options.map(opt => `
+          <button type="button"
+            onclick="toggleChoix(this, '${nom}')"
+            data-valeur="${opt}"
+            style="padding:0.4em 0.8em; border:2px solid #ddd; border-radius:20px; background:#fff; color:#555; cursor:pointer; font-size:0.85em; transition:all 0.2s;">
+            ${opt}
+          </button>
+        `).join('')}
+      </div>
+    `;
+      }
+
+      const formulaireBirthdayCake = `
+    <hr style="margin: 1em 0;" />
+    <p style="font-weight:bold; color:#f08c89;">Remplissez le formulaire de commande :</p>
+    <div style="text-align:left; display:flex; flex-direction:column; gap:0.8em;">
+
+      <input type="text" id="f-prenom" placeholder="Prénom *" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
+      <input type="text" id="f-nom" placeholder="Nom *" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
+      <input type="email" id="f-email" placeholder="Email *" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
+      <input type="tel" id="f-tel" placeholder="Numéro de téléphone *" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
+
+      <label style="font-size:0.9em; color:#555;">Pour quelle date voulez-vous commander votre gâteau ? *</label>
+      <input type="date" id="f-date" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
+
+      <label style="font-size:0.9em; color:#555;">À quelle heure voulez-vous récupérer le gâteau ?</label>
+      <input type="time" id="f-heure" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
+
+      <label style="font-size:0.9em; color:#555;">Pour quel événement voulez-vous un gâteau ?</label>
+      <input type="text" id="f-evenement" placeholder="Ex: anniversaire, mariage..." style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
+
+      <label style="font-size:0.9em; color:#555;">Combien de parts voulez-vous ? *</label>
+      ${creerBoutonsChoix('parts', ['Bento Cake (2 parts)', '5" Cake (4-5 parts)', '6" Cake (6-8 parts)', '10 à 12 parts', '15 à 20 parts', '20 et +'])}
+
+      <div id="zone-20plus" style="display:none;">
+        <label style="font-size:0.9em; color:#555;">Combien de parts exactement ?</label>
+        <input type="number" id="f-parts-exact" placeholder="Nombre exact de parts" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box; margin-top:0.4em;" />
+      </div>
+
+      <label style="font-size:0.9em; color:#555;">Quelle saveur voulez-vous ? *</label>
+      ${creerBoutonsChoix('saveur', ['Fruit de la passion', 'Chocolat fusion', 'Caramel beurre salé', 'Vanille et fruit des bois', 'Pistache et framboise'])}
+
+      <label style="font-size:0.9em; color:#555;">Télécharger des images de modèles de gâteau.<br/><em style="color:#aaa;">Nb : la reproduction ne peut jamais être exacte.</em></label>
+      <div onclick="document.getElementById('f-upload').click()" style="border:2px dashed #ddd; border-radius:8px; padding:1.5em; text-align:center; cursor:pointer; color:#aaa; font-size:0.85em;">
+        <div style="font-size:1.8em; margin-bottom:0.3em;">↑</div>
+        Cliquez pour télécharger<br/>
+        <span style="font-size:0.8em;">PDF, DOC/DOCX, XLS/CSV, JPG/JPEG, PNG, GIF</span>
+        <input type="file" id="f-upload" accept=".pdf,.doc,.docx,.xls,.csv,.jpg,.jpeg,.png,.gif" style="display:none;" onchange="afficherNomFichier(this)" />
+      </div>
+      <div id="nom-fichier" style="font-size:0.85em; color:#888; display:none;"></div>
+
+      <label style="font-size:0.9em; color:#555;">Information supplémentaire</label>
+      <textarea id="f-info" placeholder="Toute information utile pour votre commande..." style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box; height:80px; resize:vertical;"></textarea>
+
+      <button type="button" onclick="envoyerFormulaire('Birthday Cake')" class="button" style="width:100%; margin-top:0.5em;">Soumettre ma demande</button>
+    </div>
+  `;
+
+      const formulaireMignardises = `
+    <hr style="margin: 1em 0;" />
+    <p style="font-weight:bold; color:#f08c89;">Remplissez le formulaire de commande :</p>
+    <div style="text-align:left; display:flex; flex-direction:column; gap:0.8em;">
+
+      <input type="text" id="f-prenom" placeholder="Prénom *" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
+      <input type="text" id="f-nom" placeholder="Nom *" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
+      <input type="email" id="f-email" placeholder="Email *" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
+      <input type="tel" id="f-tel" placeholder="Numéro de téléphone *" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
+
+      <label style="font-size:0.9em; color:#555;">Pour quelle date voulez-vous commander ? *</label>
+      <input type="date" id="f-date" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
+
+      <label style="font-size:0.9em; color:#555;">À quelle heure voulez-vous récupérer votre commande ?</label>
+      <input type="time" id="f-heure" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
+
+      <label style="font-size:0.9em; color:#555;">Combien de mini-burgers voulez-vous ? *</label>
+      ${creerBoutonsChoix('burgers', ['5', '10', '15', '20', '25', '30', 'Autre'])}
+      <div id="zone-burgers-autre" style="display:none;">
+        <input type="number" id="f-burgers-exact" placeholder="Quantité exacte" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box; margin-top:0.4em;" />
+      </div>
+
+      <label style="font-size:0.9em; color:#555;">Combien de mini-quiches voulez-vous ? *</label>
+      ${creerBoutonsChoix('quiches', ['5', '10', '15', '20', '25', '30', 'Autre'])}
+      <div id="zone-quiches-autre" style="display:none;">
+        <input type="number" id="f-quiches-exact" placeholder="Quantité exacte" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box; margin-top:0.4em;" />
+      </div>
+
+      <label style="font-size:0.9em; color:#555;">Combien de pastels voulez-vous ? *</label>
+      ${creerBoutonsChoix('pastels', ['5', '10', '15', '20', '25', '30', 'Autre'])}
+      <div id="zone-pastels-autre" style="display:none;">
+        <input type="number" id="f-pastels-exact" placeholder="Quantité exacte" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box; margin-top:0.4em;" />
+      </div>
+
+      <label style="font-size:0.9em; color:#555;">Information supplémentaire</label>
+      <textarea id="f-info" placeholder="Toute information utile pour votre commande..." style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box; height:80px; resize:vertical;"></textarea>
+
+      <button type="button" onclick="envoyerFormulaire('Mignardises salées')" class="button" style="width:100%; margin-top:0.5em;">Soumettre ma demande</button>
+    </div>
+  `;
+
+      function getFormulaire(produit) {
+        if (produit === "Birthday Cake") return formulaireBirthdayCake;
+        if (produit === "Mignardises salées") return formulaireMignardises;
+        return '';
+      }
+
+      function afficherContenu(produit, liste, note) {
+        const avecFormulaire = produitsAvecFormulaire.includes(produit);
+
+        if (avecFormulaire && liste.length === 0) {
+          modalContent.innerHTML = getFormulaire(produit);
+          return;
+        }
+
+        modalContent.innerHTML = `
+      <p>Choisissez une catégorie :</p>
+      <ul style="list-style:none; padding:0; margin:0 0 1em 0;">
+        ${liste.map(cat => `
+          <li style="margin: 0.5em 0;">
+            <button type="button" class="button" style="width:100%;"
+              onclick="selectionnerCategorie(this, '${produit}')">
+              ${cat}
+            </button>
+          </li>
+        `).join('')}
+      </ul>
+      <p style="color:#aaa; font-size:0.85em;">
+        ${note ? note + '<br/>' : ''}
+        Après votre choix, contactez-nous au <strong>514-000-0000</strong>
+      </p>
+    `;
+      }
+
+      window.toggleChoix = function(btn, groupe) {
+        // Gestion du "Autre" pour les quantités mignardises
+        const zonesAutre = {
+          'burgers': 'zone-burgers-autre',
+          'quiches': 'zone-quiches-autre',
+          'pastels': 'zone-pastels-autre'
+        };
+
+        // Toggle sélection
+        const estSelectionne = btn.dataset.selectionne === 'true';
+        btn.dataset.selectionne = estSelectionne ? 'false' : 'true';
+        btn.style.background = estSelectionne ? '#fff' : '#f08c89';
+        btn.style.color = estSelectionne ? '#555' : '#fff';
+        btn.style.borderColor = estSelectionne ? '#ddd' : '#f08c89';
+
+        // Afficher champ "Autre" si applicable
+        if (zonesAutre[groupe] && btn.dataset.valeur === 'Autre') {
+          const zone = document.getElementById(zonesAutre[groupe]);
+          if (zone) zone.style.display = btn.dataset.selectionne === 'true' ? 'block' : 'none';
+        }
+
+        // Afficher champ "20 et +" pour Birthday Cake
+        if (groupe === 'parts' && btn.dataset.valeur === '20 et +') {
+          const zone = document.getElementById('zone-20plus');
+          if (zone) zone.style.display = btn.dataset.selectionne === 'true' ? 'block' : 'none';
+        }
+      };
+
+      function getValeursSelectionnees(groupe) {
+        return [...document.querySelectorAll(`#groupe-${groupe} button`)]
+          .filter(b => b.dataset.selectionne === 'true')
+          .map(b => b.dataset.valeur);
+      }
+
+      window.selectionnerCategorie = function(btn, produit) {
+        document.querySelectorAll('#modal-content .button').forEach(b => {
+          b.style.background = '';
+          b.style.color = '';
+        });
+        btn.style.background = '#f08c89';
+        btn.style.color = '#fff';
+      };
+
+      window.afficherNomFichier = function(input) {
+        const div = document.getElementById('nom-fichier');
+        if (input.files && input.files[0]) {
+          div.textContent = '📎 ' + input.files[0].name;
+          div.style.display = 'block';
+        }
+      };
+
+      window.envoyerFormulaire = function(produit) {
+        const prenom = document.getElementById('f-prenom').value.trim();
+        const nom = document.getElementById('f-nom').value.trim();
+        const email = document.getElementById('f-email').value.trim();
+        const tel = document.getElementById('f-tel').value.trim();
+        const date = document.getElementById('f-date').value;
+
+        if (!prenom || !nom || !email || !tel || !date) {
+          alert('Veuillez remplir tous les champs obligatoires (*).');
+          return;
+        }
+
+        if (produit === 'Birthday Cake') {
+          const parts = getValeursSelectionnees('parts');
+          const saveurs = getValeursSelectionnees('saveur');
+          if (parts.length === 0) {
+            alert('Veuillez choisir une taille de gâteau.');
+            return;
+          }
+          if (saveurs.length === 0) {
+            alert('Veuillez choisir au moins une saveur.');
+            return;
+          }
+        }
+
+        if (produit === 'Mignardises salées') {
+          const burgers = getValeursSelectionnees('burgers');
+          const quiches = getValeursSelectionnees('quiches');
+          const pastels = getValeursSelectionnees('pastels');
+          if (burgers.length === 0 && quiches.length === 0 && pastels.length === 0) {
+            alert('Veuillez choisir au moins une quantité.');
+            return;
+          }
+        }
+
+        alert(`Merci ${prenom} ! Votre commande a été envoyée. Nous vous contacterons à ${email}.`);
+        modal.classList.remove('active');
+      };
+
+      const modal = document.getElementById('modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalContent = document.getElementById('modal-content');
+
+      const notes = {
+        "Crêpes": "*À partir de 10 crêpes",
+        "Boissons": "*À partir de 1 litre",
+        "Beignes": "*Commande des beignes sucrées à partir de 6",
+        "Mignardises salées": "*À partir de 5"
+      };
+
+      document.querySelectorAll('.button').forEach(btn => {
+        if (btn.textContent.trim() === 'Réserver') {
+          btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const section = btn.closest('section');
+            const produit = section.querySelector('h2').textContent.trim();
+            const liste = categories[produit] || [];
+            const note = notes[produit] || '';
+
+            modalTitle.textContent = 'Réserver — ' + produit;
+            afficherContenu(produit, liste, note);
+            modal.classList.add('active');
+          });
+        }
+      });
+
+      document.getElementById('modal-close').addEventListener('click', () => {
+        modal.classList.remove('active');
+      });
+
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) modal.classList.remove('active');
+      });
+    </script>
+
+	</body>
+</html>
