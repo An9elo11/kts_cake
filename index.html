@@ -46,32 +46,39 @@
 
     /* ───── ICÔNE PANIER ───── */
     #panier-btn {
-      position: fixed;
-      top: 1.2em; right: 1.5em;
-      z-index: 2000;
+      position: fixed !important;
+      top: 0.8em !important;
+      right: 0.8em !important;
+      z-index: 99999 !important;
       background: #f08c89;
       color: #fff;
       border: none;
       border-radius: 50px;
-      padding: 0.6em 1.1em;
-      font-size: 1.1em;
+      padding: 0.5em 0.9em;
+      font-size: 0.95em;
       cursor: pointer;
       box-shadow: 0 4px 16px rgba(0,0,0,0.18);
       display: flex;
       align-items: center;
       gap: 0.4em;
       transition: background 0.2s;
+      width: auto;
+      height: auto;
     }
+
     #panier-btn:hover { background: #e07070; }
 
     #panier-count {
       background: #fff;
       color: #f08c89;
       border-radius: 50%;
-      width: 1.4em; height: 1.4em;
-      font-size: 0.8em;
+      width: 1.3em;
+      height: 1.3em;
+      font-size: 0.75em;
       font-weight: bold;
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     /* ───── MODAL PANIER ───── */
