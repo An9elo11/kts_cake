@@ -1,801 +1,111 @@
-<!DOCTYPE HTML>
-<html>
+<!doctype html>
+<html lang="fr-CA">
 <head>
-  <title>KT's Cake</title>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-  <link rel="stylesheet" href="assets/css/main.css" />
-
-  <style>
-    /* ───── MODAL ───── */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.5);
-      backdrop-filter: blur(6px);
-      z-index: 1000;
-      justify-content: center;
-      align-items: center;
-    }
-    .modal-overlay.active { display: flex; }
-
-    .modal-box {
-      background: #fff;
-      border-radius: 12px;
-      padding: 2em 2.5em;
-      max-width: 480px;
-      width: 90%;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-      position: relative;
-      text-align: center;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-    .modal-box h3 { margin-top: 0; color: #f08c89; }
-    .modal-box p  { color: #555; line-height: 1.6; }
-
-    .modal-close {
-      position: absolute;
-      top: 0.75em; right: 1em;
-      font-size: 1.4em;
-      background: none; border: none;
-      cursor: pointer; color: #aaa;
-    }
-    .modal-close:hover { color: #333; }
-
-    /* ───── ICÔNE PANIER ───── */
-    #panier-btn {
-      position: fixed !important;
-      top: 0.8em !important;
-      right: 0.8em !important;
-      z-index: 99999 !important;
-      background: #f08c89;
-      color: #fff;
-      border: none;
-      border-radius: 50px;
-      padding: 0.5em 0.9em;
-      font-size: 0.95em;
-      cursor: pointer;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
-      display: flex;
-      align-items: center;
-      gap: 0.4em;
-      transition: background 0.2s;
-      width: auto;
-      height: auto;
-    }
-
-    #panier-btn:hover { background: #e07070; }
-
-    #panier-count {
-      background: #fff;
-      color: #f08c89;
-      border-radius: 50%;
-      width: 1.3em;
-      height: 1.3em;
-      font-size: 0.75em;
-      font-weight: bold;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* ───── MODAL PANIER ───── */
-    #panier-modal .modal-box { max-width: 540px; }
-
-    .panier-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      padding: 0.7em 0;
-      border-bottom: 1px solid #f0f0f0;
-      text-align: left;
-      gap: 1em;
-    }
-    .panier-item-info { flex: 1; font-size: 0.9em; color: #444; }
-    .panier-item-prix { font-weight: bold; color: #f08c89; white-space: nowrap; }
-    .panier-item-suppr {
-      background: none; border: none;
-      color: #ccc; cursor: pointer;
-      font-size: 1.1em;
-    }
-    .panier-item-suppr:hover { color: #e07070; }
-
-    #panier-total {
-      text-align: right;
-      font-size: 1.1em;
-      font-weight: bold;
-      color: #333;
-      margin-top: 1em;
-      padding-top: 0.5em;
-      border-top: 2px solid #f08c89;
-    }
-
-    #panier-vide {
-      color: #aaa;
-      font-style: italic;
-      padding: 1em 0;
-    }
-
-    /* ───── SECTION PAIEMENT ───── */
-    #section-paiement {
-      margin-top: 1.5em;
-      text-align: left;
-      border-top: 1px solid #eee;
-      padding-top: 1em;
-    }
-    #section-paiement h4 {
-      color: #f08c89;
-      margin: 0 0 0.8em 0;
-      text-align: center;
-    }
-    .champ-paiement {
-      padding: 0.5em;
-      border: 1px solid #ddd;
-      border-radius: 6px;
-      width: 100%;
-      box-sizing: border-box;
-      margin-bottom: 0.6em;
-      font-size: 0.95em;
-    }
-
-    #interac-instructions {
-      display: none;
-      background: #fff8f0;
-      border: 1px solid #f08c89;
-      border-radius: 8px;
-      padding: 1em 1.2em;
-      margin-top: 1em;
-      color: #555;
-      font-size: 0.9em;
-      line-height: 1.7;
-    }
-    #interac-instructions strong { color: #f08c89; }
-
-    .btn-payer {
-      width: 100%;
-      margin-top: 0.8em;
-      background: #f08c89;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 0.8em;
-      font-size: 1em;
-      cursor: pointer;
-      font-weight: bold;
-      transition: background 0.2s;
-    }
-    .btn-payer:hover { background: #e07070; }
-
-    /* ───── BOUTON AJOUTER AU PANIER ───── */
-    .btn-ajouter-panier {
-      width: 100%;
-      margin-top: 1em;
-      background: #f08c89;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 0.7em;
-      font-size: 1em;
-      cursor: pointer;
-      font-weight: bold;
-      transition: background 0.2s;
-    }
-    .btn-ajouter-panier:hover { background: #e07070; }
-
-    /* ───── CONFIRMATION AJOUT ───── */
-    .toast-confirm {
-      position: fixed;
-      bottom: 2em; left: 50%;
-      transform: translateX(-50%);
-      background: #4caf50;
-      color: #fff;
-      padding: 0.7em 1.5em;
-      border-radius: 8px;
-      font-size: 0.95em;
-      z-index: 9999;
-      opacity: 0;
-      transition: opacity 0.3s;
-      pointer-events: none;
-    }
-    .toast-confirm.visible { opacity: 1; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelly Pâtisserie | Saint-Hyacinthe, Longueuil et environs</title>
+  <meta name="description" content="Crêpes, gaufres, tiramisus et quatre-quarts faits maison. Commandes et livraison à Saint-Hyacinthe, Longueuil et environs.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="homepage is-preload">
-<div id="page-wrapper">
+<body>
+  <p class="bandeau">Commandes et livraison à Saint-Hyacinthe, Longueuil et environs</p>
 
-  <!-- Header -->
-  <div id="header-wrapper">
-    <div id="header" class="container">
-      <h1 id="logo"><a href="index.html">Kt's Cake</a></h1>
-    </div>
-    <section id="hero" class="container">
-      <header><h2>KT's Cake</h2></header>
-    </section>
-  </div>
+  <header class="entete">
+    <a class="logo" href="#accueil">Kelly <em>Pâtisserie</em></a>
+    <nav aria-label="Navigation principale">
+      <a href="#menu">Nos douceurs</a>
+      <a href="#commander">Comment commander</a>
+      <a href="#demandes">Demandes spéciales</a>
+    </nav>
+    <button type="button" class="btn-panier" id="ouvrir-panier">Panier (<span id="compteur">0</span>)</button>
+  </header>
 
-  <!-- Produits -->
-  <div class="wrapper">
-    <div class="container">
-      <div class="row">
-
-        <section class="col-6 col-12-narrower feature">
-          <div class="image-wrapper first">
-            <a href="#" class="image featured first"><img src="img/gateau.AVIF" alt="" /></a>
-          </div>
-          <header><h2>Birthday Cake</h2></header>
-          <ul class="actions"><li><a href="#" class="button">Réserver</a></li></ul>
-        </section>
-
-        <section class="col-6 col-12-narrower feature">
-          <div class="image-wrapper first">
-            <a href="#" class="image featured first"><img src="img/crepes.AVIF" alt="" /></a>
-          </div>
-          <header><h2>Crêpes</h2></header>
-          <ul class="actions"><li><a href="#" class="button">Réserver</a></li></ul>
-        </section>
-
-        <section class="col-6 col-12-narrower feature">
-          <div class="image-wrapper first">
-            <a href="#" class="image featured first"><img src="img/quatre-quarts.PNG" alt="" /></a>
-          </div>
-          <header><h2>Quatre-quarts</h2></header>
-          <ul class="actions"><li><a href="#" class="button">Réserver</a></li></ul>
-        </section>
-
-        <section class="col-6 col-12-narrower feature">
-          <div class="image-wrapper first">
-            <a href="#" class="image featured first"><img src="img/boissons.PNG" alt="" /></a>
-          </div>
-          <header><h2>Boissons</h2></header>
-          <ul class="actions"><li><a href="#" class="button">Réserver</a></li></ul>
-        </section>
-
-        <section class="col-6 col-12-narrower feature">
-          <div class="image-wrapper first">
-            <a href="#" class="image featured first"><img src="img/beignes.PNG" alt="" /></a>
-          </div>
-          <header><h2>Beignes</h2></header>
-          <ul class="actions"><li><a href="#" class="button">Réserver</a></li></ul>
-        </section>
-
-        <section class="col-6 col-12-narrower feature">
-          <div class="image-wrapper first">
-            <a href="#" class="image featured first"><img src="img/Mignardises-salées.PNG" alt="" /></a>
-          </div>
-          <header><h2>Mignardises salées</h2></header>
-          <ul class="actions"><li><a href="#" class="button">Réserver</a></li></ul>
-        </section>
-
+  <main>
+    <section class="hero" id="accueil">
+      <h1>Des douceurs faites maison, <em>préparées pour vous.</em></h1>
+      <p>Crêpes, gaufres, tiramisus et quatre-quarts à partager (ou pas).</p>
+      <a class="btn" href="#menu">Magasiner</a>
+      <div class="galerie">
+        <div class="photo" data-photo="accueil-1"></div>
+        <div class="photo" data-photo="accueil-2"></div>
+        <div class="photo" data-photo="accueil-3"></div>
+        <div class="photo" data-photo="accueil-4"></div>
+        <div class="photo" data-photo="accueil-5"></div>
       </div>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <div id="footer-wrapper">
-    <div id="copyright" class="container">
-      <ul class="menu">
-        <li>&copy; KT's Cake. All rights reserved.</li>
-        <li>Design: <a href="http://html5up.net">HTML5 UP</a> created by : <a href="https://creactivity.netlify.app/">Creactivity</a></li>
-      </ul>
-    </div>
-  </div>
-
-</div><!-- fin page-wrapper -->
-
-<!-- ───── BOUTON PANIER FIXE ───── -->
-<button id="panier-btn" onclick="ouvrirPanier()">
-  🛒 <span id="panier-count">0</span>
-</button>
-
-<!-- ───── TOAST CONFIRMATION ───── -->
-<div class="toast-confirm" id="toast">✔ Ajouté au panier !</div>
-
-<!-- ───── MODAL PRODUIT ───── -->
-<div class="modal-overlay" id="modal">
-  <div class="modal-box">
-    <button class="modal-close" id="modal-close">&times;</button>
-    <h3 id="modal-title">Réserver</h3>
-    <div id="modal-content"></div>
-  </div>
-</div>
-
-<!-- ───── MODAL PANIER ───── -->
-<div class="modal-overlay" id="panier-modal">
-  <div class="modal-box">
-    <button class="modal-close" onclick="fermerPanier()">&times;</button>
-    <h3>🛒 Mon panier</h3>
-    <div id="panier-liste"></div>
-    <div id="panier-total" style="display:none;"></div>
-
-    <div id="section-paiement" style="display:none;">
-      <h4>Vos informations</h4>
-      <input type="text"  id="p-prenom" class="champ-paiement" placeholder="Prénom *" />
-      <input type="text"  id="p-nom"    class="champ-paiement" placeholder="Nom *" />
-      <input type="email" id="p-email"  class="champ-paiement" placeholder="Email *" />
-      <input type="tel"   id="p-tel"    class="champ-paiement" placeholder="Téléphone *" />
-      <button class="btn-payer" onclick="validerCommande()">Payer par Interac</button>
-    </div>
-
-    <div id="interac-instructions">
-      <strong>Comment payer par Interac :</strong><br/>
-      1. Ouvrez votre application bancaire<br/>
-      2. Envoyez le montant total à :<br/>
-      &nbsp;&nbsp;&nbsp;<strong>ktscake@email.com</strong><br/>
-      3. Utilisez comme message : votre <strong>nom + date de commande</strong><br/>
-      4. Vous recevrez une confirmation par email une fois le paiement reçu.<br/><br/>
-      Merci pour votre commande ! 🎂
-    </div>
-  </div>
-</div>
-
-<!-- Scripts -->
-<script src="assets/js/jquery.min.js"></script>
-<script src="assets/js/jquery.dropotron.min.js"></script>
-<script src="assets/js/browser.min.js"></script>
-<script src="assets/js/breakpoints.min.js"></script>
-<script src="assets/js/util.js"></script>
-<script src="assets/js/main.js"></script>
-
-<script>
-  // ═══════════════════════════════════════════
-  //  DONNÉES PRODUITS
-  // ═══════════════════════════════════════════
-
-  // Prix extraits des noms de sous-catégories (en $)
-  const prixProduits = {
-    "Crêpe nature - 20$": 20,
-    "Crêpe au chocolat - 20$ + 2$ topping": 22,
-    "Nature - 12 parts - 25$": 25,
-    "Marbré - 12 parts 30$": 30,
-    "Chocolat - 12 parts - 30$": 30,
-    "Bissap - 15$": 15,
-    "Gingembre - 15$": 15,
-    "Beigne sucrée - 6 Beignes - 30$": 30,
-    "Beigne farine + haricot - 1 plat/personnes - 30$": 30
-  };
-
-  const categories = {
-    "Birthday Cake": [],
-    "Crêpes": ["Crêpe nature - 20$", "Crêpe au chocolat - 20$ + 2$ topping"],
-    "Quatre-quarts": ["Nature - 12 parts - 25$", "Marbré - 12 parts 30$", "Chocolat - 12 parts - 30$"],
-    "Boissons": ["Bissap - 15$", "Gingembre - 15$"],
-    "Beignes": ["Beigne sucrée - 6 Beignes - 30$", "Beigne farine + haricot - 1 plat/personnes - 30$"],
-    "Mignardises salées": []
-  };
-
-  const notes = {
-    "Crêpes": "*À partir de 10 crêpes",
-    "Boissons": "*À partir de 1 litre",
-    "Beignes": "*Commande des beignes sucrées à partir de 6",
-    "Mignardises salées": "*À partir de 5"
-  };
-
-  const produitsAvecFormulaire = ["Birthday Cake", "Mignardises salées"];
-
-  // ═══════════════════════════════════════════
-  //  PANIER
-  // ═══════════════════════════════════════════
-  let panier = []; // [{label, prix, details}]
-
-  function ajouterAuPanier(label, prix, details) {
-    panier.push({ label, prix, details });
-    mettreAJourCompteur();
-    afficherToast();
-    fermerModal();
-  }
-
-  function supprimerDuPanier(index) {
-    panier.splice(index, 1);
-    mettreAJourCompteur();
-    rafraichirPanier();
-  }
-
-  function mettreAJourCompteur() {
-    document.getElementById('panier-count').textContent = panier.length;
-  }
-
-  function afficherToast() {
-    const t = document.getElementById('toast');
-    t.classList.add('visible');
-    setTimeout(() => t.classList.remove('visible'), 2500);
-  }
-
-  function ouvrirPanier() {
-    rafraichirPanier();
-    document.getElementById('panier-modal').classList.add('active');
-  }
-
-  function fermerPanier() {
-    document.getElementById('panier-modal').classList.remove('active');
-  }
-
-  function rafraichirPanier() {
-    const liste = document.getElementById('panier-liste');
-    const totalDiv = document.getElementById('panier-total');
-    const sectionPaiement = document.getElementById('section-paiement');
-    const interac = document.getElementById('interac-instructions');
-
-    interac.style.display = 'none';
-
-    if (panier.length === 0) {
-      liste.innerHTML = '<div id="panier-vide">Votre panier est vide.</div>';
-      totalDiv.style.display = 'none';
-      sectionPaiement.style.display = 'none';
-      return;
-    }
-
-    let total = 0;
-    liste.innerHTML = panier.map((item, i) => {
-      total += item.prix || 0;
-      const prixAffiche = item.prix ? item.prix + ' $' : 'Prix à confirmer';
-      return `
-            <div class="panier-item">
-              <div class="panier-item-info">
-                <strong>${item.label}</strong>
-                ${item.details ? `<br/><span style="color:#aaa; font-size:0.85em;">${item.details}</span>` : ''}
-              </div>
-              <div class="panier-item-prix">${prixAffiche}</div>
-              <button class="panier-item-suppr" onclick="supprimerDuPanier(${i})">✕</button>
-            </div>
-          `;
-    }).join('');
-
-    const totalTexte = total > 0
-      ? `Total : <span style="color:#f08c89;">${total} $</span>`
-      : `Total : <span style="color:#aaa; font-size:0.85em;">selon confirmation</span>`;
-
-    totalDiv.innerHTML = totalTexte;
-    totalDiv.style.display = 'block';
-    sectionPaiement.style.display = 'block';
-  }
-
-  function validerCommande() {
-    const prenom = document.getElementById('p-prenom').value.trim();
-    const nom    = document.getElementById('p-nom').value.trim();
-    const email  = document.getElementById('p-email').value.trim();
-    const tel    = document.getElementById('p-tel').value.trim();
-
-    if (!prenom || !nom || !email || !tel) {
-      alert('Veuillez remplir tous vos informations avant de payer.');
-      return;
-    }
-
-    // Afficher les instructions Interac
-    document.getElementById('section-paiement').style.display = 'none';
-    document.getElementById('interac-instructions').style.display = 'block';
-
-    // TODO : envoyer email de confirmation via EmailJS
-  }
-
-  // ═══════════════════════════════════════════
-  //  FORMULAIRES
-  // ═══════════════════════════════════════════
-
-  function creerBoutonsChoix(nom, options) {
-    return `
-          <div id="groupe-${nom}" style="display:flex; flex-wrap:wrap; gap:0.4em;">
-            ${options.map(opt => `
-              <button type="button"
-                onclick="toggleChoix(this, '${nom}')"
-                data-valeur="${opt}"
-                style="padding:0.4em 0.8em; border:2px solid #ddd; border-radius:20px;
-                       background:#fff; color:#555; cursor:pointer; font-size:0.85em; transition:all 0.2s;">
-                ${opt}
-              </button>
-            `).join('')}
-          </div>
-        `;
-  }
-
-  const formulaireBirthdayCake = `
-        <hr style="margin:1em 0;" />
-        <p style="font-weight:bold; color:#f08c89;">Remplissez le formulaire de commande :</p>
-        <div style="text-align:left; display:flex; flex-direction:column; gap:0.8em;">
-          <input type="text"  id="f-prenom"    placeholder="Prénom *"              style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
-          <input type="text"  id="f-nom"       placeholder="Nom *"                 style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
-          <input type="email" id="f-email"     placeholder="Email *"               style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
-          <input type="tel"   id="f-tel"       placeholder="Numéro de téléphone *" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
-
-          <label style="font-size:0.9em; color:#555;">Pour quelle date voulez-vous commander votre gâteau ? *</label>
-          <input type="date" id="f-date" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
-
-          <label style="font-size:0.9em; color:#555;">À quelle heure voulez-vous récupérer le gâteau ?</label>
-          <input type="time" id="f-heure" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
-
-          <label style="font-size:0.9em; color:#555;">Pour quel événement ?</label>
-          <input type="text" id="f-evenement" placeholder="Ex: anniversaire, mariage..." style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
-
-          <label style="font-size:0.9em; color:#555;">Combien de parts voulez-vous ? *</label>
-          ${creerBoutonsChoix('parts', ['Bento Cake (2 parts)', '5" Cake (4-5 parts)', '6" Cake (6-8 parts)', '10 à 12 parts', '15 à 20 parts', '20 et +'])}
-
-          <div id="zone-20plus" style="display:none;">
-            <label style="font-size:0.9em; color:#555;">Combien de parts exactement ?</label>
-            <input type="number" id="f-parts-exact" placeholder="Nombre exact" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box; margin-top:0.4em;" />
-          </div>
-
-          <label style="font-size:0.9em; color:#555;">Quelle saveur voulez-vous ? *</label>
-          ${creerBoutonsChoix('saveur', ['Fruit de la passion', 'Chocolat fusion', 'Caramel beurre salé', 'Vanille et fruit des bois', 'Pistache et framboise'])}
-
-          <label style="font-size:0.9em; color:#555;">Télécharger une image de modèle de gâteau.<br/><em style="color:#aaa;">Nb : la reproduction ne peut jamais être exacte.</em></label>
-          <div onclick="document.getElementById('f-upload').click()" style="border:2px dashed #ddd; border-radius:8px; padding:1.5em; text-align:center; cursor:pointer; color:#aaa; font-size:0.85em;">
-            <div style="font-size:1.8em; margin-bottom:0.3em;">↑</div>
-            Cliquez pour télécharger<br/>
-            <span style="font-size:0.8em;">PDF, DOC/DOCX, JPG/JPEG, PNG, GIF</span>
-            <input type="file" id="f-upload" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.gif" style="display:none;" onchange="afficherNomFichier(this)" />
-          </div>
-          <div id="nom-fichier" style="font-size:0.85em; color:#888; display:none;"></div>
-
-          <label style="font-size:0.9em; color:#555;">Information supplémentaire</label>
-          <textarea id="f-info" placeholder="Toute information utile..." style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box; height:80px; resize:vertical;"></textarea>
-
-          <button type="button" class="btn-ajouter-panier" onclick="ajouterBirthdayCake()">Ajouter au panier 🛒</button>
-        </div>
-      `;
-
-  const formulaireMignardises = `
-        <hr style="margin:1em 0;" />
-        <p style="font-weight:bold; color:#f08c89;">Remplissez le formulaire de commande :</p>
-        <div style="text-align:left; display:flex; flex-direction:column; gap:0.8em;">
-          <input type="text"  id="f-prenom" placeholder="Prénom *"              style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
-          <input type="text"  id="f-nom"    placeholder="Nom *"                 style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
-          <input type="email" id="f-email"  placeholder="Email *"               style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
-          <input type="tel"   id="f-tel"    placeholder="Numéro de téléphone *" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
-
-          <label style="font-size:0.9em; color:#555;">Pour quelle date voulez-vous commander ? *</label>
-          <input type="date" id="f-date" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
-
-          <label style="font-size:0.9em; color:#555;">À quelle heure voulez-vous récupérer votre commande ?</label>
-          <input type="time" id="f-heure" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box;" />
-
-          <label style="font-size:0.9em; color:#555;">Combien de mini-burgers voulez-vous ? *</label>
-          ${creerBoutonsChoix('burgers', ['5', '10', '15', '20', '25', '30', 'Autre'])}
-          <div id="zone-burgers-autre" style="display:none;">
-            <input type="number" id="f-burgers-exact" placeholder="Quantité exacte" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box; margin-top:0.4em;" />
-          </div>
-
-          <label style="font-size:0.9em; color:#555;">Combien de mini-quiches voulez-vous ? *</label>
-          ${creerBoutonsChoix('quiches', ['5', '10', '15', '20', '25', '30', 'Autre'])}
-          <div id="zone-quiches-autre" style="display:none;">
-            <input type="number" id="f-quiches-exact" placeholder="Quantité exacte" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box; margin-top:0.4em;" />
-          </div>
-
-          <label style="font-size:0.9em; color:#555;">Combien de pastels voulez-vous ? *</label>
-          ${creerBoutonsChoix('pastels', ['5', '10', '15', '20', '25', '30', 'Autre'])}
-          <div id="zone-pastels-autre" style="display:none;">
-            <input type="number" id="f-pastels-exact" placeholder="Quantité exacte" style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box; margin-top:0.4em;" />
-          </div>
-
-          <label style="font-size:0.9em; color:#555;">Information supplémentaire</label>
-          <textarea id="f-info" placeholder="Toute information utile..." style="padding:0.5em; border:1px solid #ddd; border-radius:6px; width:100%; box-sizing:border-box; height:80px; resize:vertical;"></textarea>
-
-          <button type="button" class="btn-ajouter-panier" onclick="ajouterMignardises()">Ajouter au panier 🛒</button>
-        </div>
-      `;
-
-  // ═══════════════════════════════════════════
-  //  LOGIQUE FORMULAIRES
-  // ═══════════════════════════════════════════
-
-  window.toggleChoix = function(btn, groupe) {
-    const zonesAutre = {
-      burgers: 'zone-burgers-autre',
-      quiches: 'zone-quiches-autre',
-      pastels: 'zone-pastels-autre'
-    };
-    const estSelectionne = btn.dataset.selectionne === 'true';
-    btn.dataset.selectionne = estSelectionne ? 'false' : 'true';
-    btn.style.background   = estSelectionne ? '#fff'    : '#f08c89';
-    btn.style.color        = estSelectionne ? '#555'    : '#fff';
-    btn.style.borderColor  = estSelectionne ? '#ddd'    : '#f08c89';
-
-    if (zonesAutre[groupe] && btn.dataset.valeur === 'Autre') {
-      const zone = document.getElementById(zonesAutre[groupe]);
-      if (zone) zone.style.display = btn.dataset.selectionne === 'true' ? 'block' : 'none';
-    }
-    if (groupe === 'parts' && btn.dataset.valeur === '20 et +') {
-      const zone = document.getElementById('zone-20plus');
-      if (zone) zone.style.display = btn.dataset.selectionne === 'true' ? 'block' : 'none';
-    }
-  };
-
-  function getValeursSelectionnees(groupe) {
-    return [...document.querySelectorAll(`#groupe-${groupe} button`)]
-      .filter(b => b.dataset.selectionne === 'true')
-      .map(b => b.dataset.valeur);
-  }
-
-  window.afficherNomFichier = function(input) {
-    const div = document.getElementById('nom-fichier');
-    if (input.files && input.files[0]) {
-      div.textContent = '📎 ' + input.files[0].name;
-      div.style.display = 'block';
-    }
-  };
-
-  window.ajouterBirthdayCake = function() {
-    const prenom = document.getElementById('f-prenom').value.trim();
-    const nom    = document.getElementById('f-nom').value.trim();
-    const email  = document.getElementById('f-email').value.trim();
-    const tel    = document.getElementById('f-tel').value.trim();
-    const date   = document.getElementById('f-date').value;
-    const parts  = getValeursSelectionnees('parts');
-    const saveurs = getValeursSelectionnees('saveur');
-
-    if (!prenom || !nom || !email || !tel || !date) {
-      alert('Veuillez remplir tous les champs obligatoires (*).');
-      return;
-    }
-    if (parts.length === 0) { alert('Veuillez choisir une taille de gâteau.'); return; }
-    if (saveurs.length === 0) { alert('Veuillez choisir au moins une saveur.'); return; }
-
-    const heure     = document.getElementById('f-heure').value;
-    const evenement = document.getElementById('f-evenement').value.trim();
-    const details = [
-      `${prenom} ${nom}`,
-      `Date : ${date}${heure ? ' à ' + heure : ''}`,
-      `Taille : ${parts.join(', ')}`,
-      `Saveur : ${saveurs.join(', ')}`,
-      evenement ? `Événement : ${evenement}` : ''
-    ].filter(Boolean).join(' | ');
-
-    ajouterAuPanier('Birthday Cake', null, details);
-  };
-
-  window.ajouterMignardises = function() {
-    const prenom = document.getElementById('f-prenom').value.trim();
-    const nom    = document.getElementById('f-nom').value.trim();
-    const email  = document.getElementById('f-email').value.trim();
-    const tel    = document.getElementById('f-tel').value.trim();
-    const date   = document.getElementById('f-date').value;
-
-    if (!prenom || !nom || !email || !tel || !date) {
-      alert('Veuillez remplir tous les champs obligatoires (*).');
-      return;
-    }
-
-    const burgers = getValeursSelectionnees('burgers');
-    const quiches = getValeursSelectionnees('quiches');
-    const pastels = getValeursSelectionnees('pastels');
-
-    if (burgers.length === 0 && quiches.length === 0 && pastels.length === 0) {
-      alert('Veuillez choisir au moins une quantité.');
-      return;
-    }
-
-    const heure = document.getElementById('f-heure').value;
-    const lignes = [];
-    if (burgers.length) lignes.push(`Burgers : ${burgers.join(', ')}`);
-    if (quiches.length) lignes.push(`Quiches : ${quiches.join(', ')}`);
-    if (pastels.length) lignes.push(`Pastels : ${pastels.join(', ')}`);
-
-    const details = [
-      `${prenom} ${nom}`,
-      `Date : ${date}${heure ? ' à ' + heure : ''}`,
-      ...lignes
-    ].join(' | ');
-
-    ajouterAuPanier('Mignardises salées', null, details);
-  };
-
-  // ═══════════════════════════════════════════
-  //  AFFICHAGE MODAL PRODUIT
-  // ═══════════════════════════════════════════
-
-  function getFormulaire(produit) {
-    if (produit === "Birthday Cake")    return formulaireBirthdayCake;
-    if (produit === "Mignardises salées") return formulaireMignardises;
-    return '';
-  }
-
-  function afficherContenu(produit, liste, note) {
-    const avecFormulaire = produitsAvecFormulaire.includes(produit);
-
-    if (avecFormulaire && liste.length === 0) {
-      modalContent.innerHTML = getFormulaire(produit);
-      return;
-    }
-
-    modalContent.innerHTML = `
-          <p>Choisissez une catégorie :</p>
-          <ul style="list-style:none; padding:0; margin:0 0 1em 0;">
-            ${liste.map(cat => `
-              <li style="margin:0.5em 0;">
-                <button type="button" class="button" style="width:100%;"
-                  onclick="selectionnerSousCategorie(this, '${produit}', '${cat.replace(/'/g,"\\'")}')">
-                  ${cat}
-                </button>
-              </li>
-            `).join('')}
-          </ul>
-          <p style="color:#aaa; font-size:0.85em;">
-            ${note ? note + '<br/>' : ''}
-          </p>
-          <div id="zone-quantite" style="display:none; margin-top:0.5em;">
-            <label style="font-size:0.9em; color:#555;">Quantité :</label>
-            <div style="display:flex; align-items:center; gap:0.8em; margin-top:0.4em;">
-              <button type="button" onclick="changerQte(-1)" style="padding:0.3em 0.8em; border:1px solid #ddd; border-radius:6px; font-size:1.1em; cursor:pointer; background:#fff;">−</button>
-              <span id="qte-valeur" style="font-size:1.1em; font-weight:bold;">1</span>
-              <button type="button" onclick="changerQte(1)"  style="padding:0.3em 0.8em; border:1px solid #ddd; border-radius:6px; font-size:1.1em; cursor:pointer; background:#fff;">+</button>
-            </div>
-            <button type="button" class="btn-ajouter-panier" style="margin-top:1em;" onclick="ajouterSousCategorie()">Ajouter au panier 🛒</button>
-          </div>
-        `;
-  }
-
-  let sousCategorieCourante = { produit: '', cat: '', prix: 0 };
-  let qteCourante = 1;
-
-  window.selectionnerSousCategorie = function(btn, produit, cat) {
-    document.querySelectorAll('#modal-content .button').forEach(b => {
-      b.style.background = ''; b.style.color = '';
-    });
-    btn.style.background = '#f08c89';
-    btn.style.color = '#fff';
-
-    sousCategorieCourante = { produit, cat, prix: prixProduits[cat] || 0 };
-    qteCourante = 1;
-    const qteEl = document.getElementById('qte-valeur');
-    if (qteEl) qteEl.textContent = 1;
-    const zone = document.getElementById('zone-quantite');
-    if (zone) zone.style.display = 'block';
-  };
-
-  window.changerQte = function(delta) {
-    qteCourante = Math.max(1, qteCourante + delta);
-    const qteEl = document.getElementById('qte-valeur');
-    if (qteEl) qteEl.textContent = qteCourante;
-  };
-
-  window.ajouterSousCategorie = function() {
-    const { produit, cat, prix } = sousCategorieCourante;
-    const total = prix * qteCourante;
-    const label = `${produit} — ${cat}`;
-    const details = `Quantité : ${qteCourante}`;
-    ajouterAuPanier(label, total, details);
-  };
-
-  window.selectionnerCategorie = function(btn, produit) {
-    document.querySelectorAll('#modal-content .button').forEach(b => {
-      b.style.background = ''; b.style.color = '';
-    });
-    btn.style.background = '#f08c89';
-    btn.style.color = '#fff';
-  };
-
-  // ═══════════════════════════════════════════
-  //  INIT MODALS
-  // ═══════════════════════════════════════════
-
-  const modal        = document.getElementById('modal');
-  const modalTitle   = document.getElementById('modal-title');
-  const modalContent = document.getElementById('modal-content');
-
-  function fermerModal() { modal.classList.remove('active'); }
-
-  document.querySelectorAll('.button').forEach(btn => {
-    if (btn.textContent.trim() === 'Réserver') {
-      btn.addEventListener('click', function(e) {
-        e.preventDefault();
-        const section = btn.closest('section');
-        const produit = section.querySelector('h2').textContent.trim();
-        const liste   = categories[produit] || [];
-        const note    = notes[produit] || '';
-
-        modalTitle.textContent = 'Réserver — ' + produit;
-        afficherContenu(produit, liste, note);
-        modal.classList.add('active');
-      });
-    }
-  });
-
-  document.getElementById('modal-close').addEventListener('click', fermerModal);
-  modal.addEventListener('click', e => { if (e.target === modal) fermerModal(); });
-  document.getElementById('panier-modal').addEventListener('click', e => {
-    if (e.target === document.getElementById('panier-modal')) fermerPanier();
-  });
-</script>
-
+    </section>
+
+    <nav class="categories" id="nav-categories" aria-label="Catégories"></nav>
+    <div id="menu"></div>
+
+    <section class="etapes" id="commander">
+      <h2>Comment commander</h2>
+      <ol>
+        <li><strong>Choisissez</strong> vos douceurs et ajoutez-les au panier.</li>
+        <li><strong>Envoyez</strong> votre commande avec la date souhaitée, en livraison ou en cueillette.</li>
+        <li><strong>Payez</strong> par virement Interac une fois le montant confirmé.</li>
+      </ol>
+    </section>
+
+    <section class="demandes" id="demandes">
+      <h2>Collaborations et demandes spéciales</h2>
+      <p>Un anniversaire, un événement, une grosse commande ou une idée de collaboration ? Racontez-nous, on serait ravis d'en discuter.</p>
+      <form id="form-demande" class="formulaire" novalidate>
+        <label>Nom *<input name="nom" autocomplete="name" required></label>
+        <label>Courriel *<input name="email" type="email" autocomplete="email" required></label>
+        <label>Téléphone<input name="tel" type="tel" autocomplete="tel"></label>
+        <label>Type de demande *
+          <select name="type" required>
+            <option value="">Choisir…</option>
+            <option>Demande spéciale</option>
+            <option>Grosse commande ou événement</option>
+            <option>Collaboration</option>
+          </select>
+        </label>
+        <label>Date souhaitée<input name="date" type="date"></label>
+        <label class="large">Votre message *<textarea name="message" rows="5" required placeholder="Nombre de personnes, saveurs, thème…"></textarea></label>
+        <button class="btn large" type="submit">Envoyer ma demande</button>
+        <p class="retour large" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p class="logo">Kelly <em>Pâtisserie</em></p>
+    <p id="liens-sociaux"></p>
+    <p class="credit">© <span id="annee"></span> Kelly Pâtisserie · Site par <a href="https://creactivity.netlify.app/">Creactivity</a></p>
+  </footer>
+
+  <dialog id="panier" aria-labelledby="titre-panier">
+    <button type="button" class="fermer" aria-label="Fermer">×</button>
+    <h2 id="titre-panier">Mon panier</h2>
+    <ul id="lignes"></ul>
+    <p id="total"></p>
+    <form id="form-commande" class="formulaire" novalidate>
+      <label>Prénom *<input name="prenom" autocomplete="given-name" required></label>
+      <label>Nom *<input name="nom" autocomplete="family-name" required></label>
+      <label>Courriel *<input name="email" type="email" autocomplete="email" required></label>
+      <label>Téléphone *<input name="tel" type="tel" autocomplete="tel" required></label>
+      <label>Date souhaitée *<input name="date" type="date" required></label>
+      <label>Réception *
+        <select name="mode"><option>Livraison</option><option>Cueillette</option></select>
+      </label>
+      <label class="large" id="champ-adresse">Adresse de livraison *<input name="adresse" autocomplete="street-address" required></label>
+      <label class="large">Notes (allergies, précisions)<textarea name="notes" rows="3"></textarea></label>
+      <button class="btn large" type="submit">Envoyer ma commande</button>
+      <p class="retour large" role="status"></p>
+    </form>
+    <div id="confirmation" hidden></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status">Ajouté au panier</div>
+
+  <script src="js/config.js"></script>
+  <script src="js/produits.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

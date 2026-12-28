@@ -1,247 +1,106 @@
-/*! HTML5 Boilerplate v9.0.1 | MIT License | https://html5boilerplate.com/ */
-
-/* main.css 3.0.0 | MIT License | https://github.com/h5bp/main.css#readme */
-/*
- * What follows is the result of much research on cross-browser styling.
- * Credit left inline and big thanks to Nicolas Gallagher, Jonathan Neal,
- * Kroc Camen, and the H5BP dev community and team.
- */
-
-/* ==========================================================================
-   Base styles: opinionated defaults
-   ========================================================================== */
-
-html {
-  color: #222;
-  font-size: 1em;
-  line-height: 1.4;
+:root {
+  --rouge: #8f1d2c;
+  --rouge-fonce: #6d121f;
+  --creme: #f8f0e3;
+  --carte: #fffaf2;
+  --texte: #3a2224;
+  --doux: #7b625f;
+  --bord: #e6d5bf;
+  --titre: 'Fraunces', Georgia, serif;
 }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 140px; }
+body { font: 16px/1.55 'DM Sans', system-ui, sans-serif; background: var(--creme); color: var(--texte); }
+[hidden] { display: none !important; }
+h1, h2, h3, .logo { font-family: var(--titre); color: var(--rouge); line-height: 1.15; }
+h1 { font-size: clamp(2.2rem, 6vw, 4rem); max-width: 17ch; margin: 0 auto .5em; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: .3em; }
+em { font-weight: 500; }
+a { color: var(--rouge); }
+:focus-visible { outline: 3px solid var(--rouge); outline-offset: 2px; }
 
-/*
- * Remove text-shadow in selection highlight:
- * https://twitter.com/miketaylr/status/12228805301
- *
- * Customize the background color to match your design.
- */
+.bandeau { background: var(--rouge); color: var(--creme); text-align: center; padding: .5em 1em; font-size: .9rem; }
+.entete { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 1.5rem; padding: .8rem clamp(1rem, 4vw, 3rem); background: var(--creme); border-bottom: 1px solid var(--bord); }
+.logo { font-size: 1.5rem; text-decoration: none; white-space: nowrap; }
+.entete nav { display: flex; gap: 1.5rem; margin-left: auto; }
+.entete nav a { text-decoration: none; font-weight: 500; }
 
-::-moz-selection {
-  background: #b3d4fc;
-  text-shadow: none;
+.btn, .btn-panier { font: inherit; font-weight: 700; border: 2px solid var(--rouge); border-radius: 99px; background: var(--rouge); color: var(--creme); padding: .7em 1.6em; cursor: pointer; text-decoration: none; display: inline-block; text-align: center; }
+.btn:hover, .btn-panier:hover { background: var(--rouge-fonce); }
+.btn-panier { padding: .45em 1.1em; white-space: nowrap; }
+
+section { padding: 3.5rem clamp(1rem, 4vw, 3rem); max-width: 1180px; margin: 0 auto; }
+.hero { text-align: center; }
+.hero p { margin-bottom: 1.5rem; font-size: 1.1rem; color: var(--doux); }
+.galerie { display: grid; grid-template-columns: repeat(5, 1fr); gap: .8rem; margin-top: 3rem; }
+.galerie .photo { aspect-ratio: 3/4; border-radius: 200px 200px 14px 14px; }
+
+.photo { position: relative; aspect-ratio: 4/3; overflow: hidden; background: #efe0ca; display: grid; place-items: center; }
+.photo span { font-size: .72rem; color: var(--doux); border: 1px dashed #b99c7e; border-radius: 8px; padding: .4em .7em; max-width: 90%; overflow-wrap: anywhere; text-align: center; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.categories { position: sticky; top: var(--h-entete, 66px); z-index: 9; display: flex; gap: .6rem; overflow-x: auto; padding: .7rem clamp(1rem, 4vw, 3rem); background: var(--rouge); }
+.categories a { flex: none; color: var(--creme); text-decoration: none; border: 1px solid #f8f0e366; border-radius: 99px; padding: .35em 1em; }
+.categories a:first-child { margin-left: auto; }
+.categories a:last-child { margin-right: auto; }
+.categories a:hover { background: var(--creme); color: var(--rouge); }
+
+.categorie { padding-bottom: 1rem; }
+.categorie > p { color: var(--doux); margin-bottom: 1.5rem; }
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 1.3rem; }
+.carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.carte-corps { padding: 1rem; display: flex; flex-direction: column; gap: .7rem; flex: 1; }
+.carte h3 { font-size: 1.2rem; }
+.prix { font-weight: 700; }
+.prix small { font-weight: 400; color: var(--doux); }
+.carte .btn { margin-top: auto; }
+
+.boite { background: var(--carte); border: 2px solid var(--rouge); border-radius: 16px; padding: 1.2rem; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+.boite ul { list-style: none; font-size: .95rem; color: var(--doux); }
+.quantite { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-top: auto; }
+.quantite button { width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 2px solid var(--rouge); background: none; color: var(--rouge); font-size: 1.3rem; cursor: pointer; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+
+.etapes { text-align: center; }
+.etapes ol { list-style: none; counter-reset: e; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.3rem; margin-top: 1.5rem; }
+.etapes li { counter-increment: e; background: var(--carte); border-radius: 16px; padding: 1.5rem; }
+.etapes li::before { content: counter(e); display: block; font: 600 2rem var(--titre); color: var(--rouge); }
+
+.demandes { max-width: 760px; }
+.demandes > p { margin-bottom: 1.5rem; }
+.formulaire { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.formulaire label { display: flex; flex-direction: column; gap: .3rem; font-size: .9rem; font-weight: 500; min-width: 0; }
+input, select, textarea { font: inherit; width: 100%; padding: .65em .8em; border: 1px solid var(--bord); border-radius: 10px; background: #fff; color: var(--texte); }
+.large { grid-column: 1 / -1; }
+.retour { font-weight: 500; color: var(--rouge); }
+.retour:empty { display: none; }
+
+footer { background: var(--rouge); color: var(--creme); text-align: center; padding: 2.5rem 1rem; }
+footer .logo, footer a { color: var(--creme); }
+footer a { margin: 0 .5rem; }
+.credit { font-size: .85rem; margin-top: 1rem; }
+
+dialog { margin: auto; width: min(560px, 94vw); max-height: 90vh; border: 0; border-radius: 18px; padding: 1.5rem; background: var(--creme); color: var(--texte); }
+dialog::backdrop { background: #2b0c1099; }
+.fermer { float: right; font-size: 1.8rem; line-height: 1; background: none; border: 0; cursor: pointer; color: var(--doux); }
+#lignes { list-style: none; }
+#lignes li { display: flex; gap: .8rem; align-items: start; padding: .7rem 0; border-bottom: 1px solid var(--bord); }
+#lignes .info { flex: 1; }
+#lignes small { display: block; color: var(--doux); }
+#lignes button { background: none; border: 0; color: var(--rouge); cursor: pointer; text-decoration: underline; font: inherit; font-size: .85rem; }
+#total { text-align: right; font-weight: 700; font-size: 1.1rem; margin: .8rem 0 1.2rem; }
+#confirmation { background: var(--carte); border: 1px solid var(--rouge); border-radius: 12px; padding: 1.2rem; }
+
+.toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); background: var(--texte); color: var(--creme); padding: .7em 1.4em; border-radius: 99px; opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 20; }
+.toast.visible { opacity: 1; }
+
+@media (max-width: 760px) {
+  html { scroll-padding-top: 120px; }
+  .entete { justify-content: space-between; }
+  .entete nav { display: none; }
+  .logo { font-size: 1.25rem; }
+  .galerie { display: flex; overflow-x: auto; }
+  .galerie .photo { flex: 0 0 46%; }
+  .formulaire { grid-template-columns: 1fr; }
 }
-
-::selection {
-  background: #b3d4fc;
-  text-shadow: none;
-}
-
-/*
- * A better looking default horizontal rule
- */
-
-hr {
-  display: block;
-  height: 1px;
-  border: 0;
-  border-top: 1px solid #ccc;
-  margin: 1em 0;
-  padding: 0;
-}
-
-/*
- * Remove the gap between audio, canvas, iframes,
- * images, videos and the bottom of their containers:
- * https://github.com/h5bp/html5-boilerplate/issues/440
- */
-
-audio,
-canvas,
-iframe,
-img,
-svg,
-video {
-  vertical-align: middle;
-}
-
-/*
- * Remove default fieldset styles.
- */
-
-fieldset {
-  border: 0;
-  margin: 0;
-  padding: 0;
-}
-
-/*
- * Allow only vertical resizing of textareas.
- */
-
-textarea {
-  resize: vertical;
-}
-
-/* ==========================================================================
-   Author's custom styles
-   ========================================================================== */
-
-/* ==========================================================================
-   Helper classes
-   ========================================================================== */
-
-/*
- * Hide visually and from screen readers
- */
-
-.hidden,
-[hidden] {
-  display: none !important;
-}
-
-/*
- * Hide only visually, but have it available for screen readers:
- * https://snook.ca/archives/html_and_css/hiding-content-for-accessibility
- *
- * 1. For long content, line feeds are not interpreted as spaces and small width
- *    causes content to wrap 1 word per line:
- *    https://medium.com/@jessebeach/beware-smushed-off-screen-accessible-text-5952a4c2cbfe
- */
-
-.visually-hidden {
-  border: 0;
-  clip: rect(0, 0, 0, 0);
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  padding: 0;
-  position: absolute;
-  white-space: nowrap;
-  width: 1px;
-  /* 1 */
-}
-
-/*
- * Extends the .visually-hidden class to allow the element
- * to be focusable when navigated to via the keyboard:
- * https://www.drupal.org/node/897638
- */
-
-.visually-hidden.focusable:active,
-.visually-hidden.focusable:focus {
-  clip: auto;
-  height: auto;
-  margin: 0;
-  overflow: visible;
-  position: static;
-  white-space: inherit;
-  width: auto;
-}
-
-/*
- * Hide visually and from screen readers, but maintain layout
- */
-
-.invisible {
-  visibility: hidden;
-}
-
-/*
- * Clearfix: contain floats
- *
- * The use of `table` rather than `block` is only necessary if using
- * `::before` to contain the top-margins of child elements.
- */
-
-.clearfix::before,
-.clearfix::after {
-  content: "";
-  display: table;
-}
-
-.clearfix::after {
-  clear: both;
-}
-
-/* ==========================================================================
-   EXAMPLE Media Queries for Responsive Design.
-   These examples override the primary ('mobile first') styles.
-   Modify as content requires.
-   ========================================================================== */
-
-@media only screen and (min-width: 35em) {
-  /* Style adjustments for viewports that meet the condition */
-}
-
-@media print,
-  (-webkit-min-device-pixel-ratio: 1.25),
-  (min-resolution: 1.25dppx),
-  (min-resolution: 120dpi) {
-  /* Style adjustments for high resolution devices */
-}
-
-/* ==========================================================================
-   Print styles.
-   Inlined to avoid the additional HTTP request:
-   https://www.phpied.com/delay-loading-your-print-css/
-   ========================================================================== */
-
-@media print {
-  *,
-  *::before,
-  *::after {
-    background: #fff !important;
-    color: #000 !important;
-    /* Black prints faster */
-    box-shadow: none !important;
-    text-shadow: none !important;
-  }
-
-  a,
-  a:visited {
-    text-decoration: underline;
-  }
-
-  a[href]::after {
-    content: " (" attr(href) ")";
-  }
-
-  abbr[title]::after {
-    content: " (" attr(title) ")";
-  }
-
-  /*
-   * Don't show links that are fragment identifiers,
-   * or use the `javascript:` pseudo protocol
-   */
-  a[href^="#"]::after,
-  a[href^="javascript:"]::after {
-    content: "";
-  }
-
-  pre {
-    white-space: pre-wrap !important;
-  }
-
-  pre,
-  blockquote {
-    border: 1px solid #999;
-    page-break-inside: avoid;
-  }
-
-  tr,
-  img {
-    page-break-inside: avoid;
-  }
-
-  p,
-  h2,
-  h3 {
-    orphans: 3;
-    widows: 3;
-  }
-
-  h2,
-  h3 {
-    page-break-after: avoid;
-  }
-}
-
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

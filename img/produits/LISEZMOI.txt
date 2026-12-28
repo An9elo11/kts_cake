@@ -1,0 +1,3 @@
+Déposez vos photos ici en .jpg (minuscules). Le nom doit correspondre à celui affiché
+sur l'emplacement vide du site, ex. : crepe-nutella.jpg, accueil-1.jpg
+Format conseillé : horizontal 4:3 pour les produits, vertical 3:4 pour accueil-1 à 5.
