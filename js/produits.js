@@ -26,11 +26,13 @@
     {
       id: 'gaufres',
       titre: 'Gaufres',
-      texte: 'Les mêmes saveurs que les crêpes, 4 gaufres pour 8 $.',
+      texte: '4 gaufres. Nature à 8 $, les autres saveurs à 10 $.',
+      unique: { nom: 'Gaufres', photo: 'gaufre-speculoos' },
       produits: [
-        { id: 'gaufre-nature', nom: 'Gaufres nature', prix: 8, unite: '4 gaufres',
-          option: { label: 'Version', choix: ['Nature', 'Sucrée', 'Sans sucre ajouté'] } },
-        ...garnitures.map(([id, nom]) => ({ id: 'gaufre-' + id, nom: 'Gaufres ' + nom, prix: 8, unite: '4 gaufres' }))
+        ...['nature', 'nature sucrées', 'nature sans sucre ajouté']
+          .map((saveur) => ({ nom: 'Gaufres ' + saveur, prix: 8, unite: '4 gaufres' })),
+        ...garnitures
+          .map(([, nom]) => ({ nom: 'Gaufres ' + nom, prix: 10, unite: '4 gaufres' }))
       ]
     },
     {
@@ -57,6 +59,7 @@
         ['tiramisu-classique', 'Classique'],
         ['tiramisu-biscoff', 'Biscoff'],
         ['tiramisu-oreo', 'Oreo'],
+        ['tiramisu-bueno', 'Bueno'],
         ['tiramisu-pistache', 'Pistache'],
         ['tiramisu-mixte', 'Mixte']
       ].map(([id, saveur]) => {

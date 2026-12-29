@@ -166,7 +166,7 @@
       type: 'button', class: 'btn', text: 'Ajouter au panier',
       onclick: () => {
         const p = cat.produits[liste.value];
-        ajouter({ nom: p.nom, detail: '', prix: p.prix });
+        ajouter({ nom: p.nom, detail: p.unite || '', prix: p.prix });
       }
     });
     return carteUnique(cat.unique.photo, cat.unique.nom, prix, el('label', { text: 'Saveur' }, liste), bouton);
@@ -286,7 +286,7 @@
         texteDepot() + (d.mode === 'Livraison' ? ' (avant frais de livraison)' : ''),
         '',
         `Client : ${d.prenom} ${d.nom}`, `Courriel : ${d.email}`, `Téléphone : ${d.tel}`,
-        `Date : ${d.date}`, `Réception : ${d.mode}`,
+        `Date : ${d.date}`, `Heure : ${d.heure}`, `Réception : ${d.mode}`,
         d.mode === 'Livraison' ? `Adresse : ${d.adresse}` : '',
         d.notes ? `Notes : ${d.notes}` : ''
       ].join('\n')
@@ -298,7 +298,7 @@
       const attendre = totaux().estime || mode.value === 'Livraison';
       const boite = $('#confirmation');
       boite.replaceChildren(
-        el('h3', { text: 'Merci, votre commande est envoyée !' }),
+        el('h3', { text: 'Merci, d\'avoir commandé chez KT\'s Cake ! Nous vous recontacterons dans les plus brefs délais pour confirmer votre commande avec vous.' }),
         el('p', { text: texteTotal() }),
         el('p', { class: 'prix', text: texteDepot() }),
         el('p', { text: attendre
