@@ -55,10 +55,9 @@ section { padding: 3.5rem clamp(1rem, 4vw, 3rem); max-width: 1180px; margin: 0 a
 .prix small { font-weight: 400; color: var(--doux); }
 .carte .btn { margin-top: auto; }
 
-.boite { background: var(--carte); border: 2px solid var(--rouge); border-radius: 16px; padding: 1.2rem; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
-.boite ul { list-style: none; font-size: .95rem; color: var(--doux); }
-.quantite { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-top: auto; }
-.quantite button { width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 2px solid var(--rouge); background: none; color: var(--rouge); font-size: 1.3rem; cursor: pointer; }
+.carte-unique { flex-direction: row; max-width: 760px; }
+.carte-unique .photo { flex: 0 0 50%; aspect-ratio: auto; min-height: 280px; }
+.carte-unique label { display: flex; flex-direction: column; gap: .3rem; font-size: .9rem; font-weight: 500; }
 button:disabled { opacity: .4; cursor: not-allowed; }
 
 .etapes { text-align: center; }
@@ -102,5 +101,7 @@ dialog::backdrop { background: #2b0c1099; }
   .galerie { display: flex; overflow-x: auto; }
   .galerie .photo { flex: 0 0 46%; }
   .formulaire { grid-template-columns: 1fr; }
+  .carte-unique { flex-direction: column; }
+  .carte-unique .photo { flex: none; aspect-ratio: 4/3; min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

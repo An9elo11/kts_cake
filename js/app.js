@@ -106,61 +106,69 @@
     return el('article', { class: 'carte' }, remplirPhoto(el('div', { class: 'photo' }), p.id, p.nom), corps);
   }
 
-  // ── Boîte à composer (crêpes panées) ──
+  // ── Carte unique : une photo générique, le choix en dessous ──
+  function carteUnique(photo, titre, ...contenu) {
+    return el('article', { class: 'carte carte-unique' },
+      remplirPhoto(el('div', { class: 'photo' }), photo, titre),
+      el('div', { class: 'carte-corps' }, el('h3', { text: titre }), ...contenu));
+  }
+
+  // Boîte à composer (crêpes panées) : une liste par crêpe
   function sectionBoite(cat) {
     const { boite } = cat;
-    const choisies = new Map();
-    const compte = () => [...choisies.values()].reduce((a, b) => a + b, 0);
-    const resume = el('ul');
-    const etat = el('p', { class: 'prix' });
-    const bouton = el('button', { type: 'button', class: 'btn', text: `Ajouter la boîte (${argent(boite.prix)})` });
-    const commandes = [];
+    const listes = Array.from({ length: boite.taille }, (_, i) =>
+      el('select', {},
+        el('option', { value: '', text: 'Choisir une saveur…' }),
+        ...cat.produits.map((p) => el('option', { text: p.nom }))));
 
-    function maj() {
-      const n = compte();
-      etat.textContent = `Votre boîte : ${n} / ${boite.taille}`;
-      resume.replaceChildren(...cat.produits.filter((p) => choisies.get(p.id))
-        .map((p) => el('li', { text: `${choisies.get(p.id)} × ${p.nom}` })));
-      bouton.disabled = n !== boite.taille;
-      commandes.forEach(({ id, moins, plus, valeur }) => {
-        const q = choisies.get(id) || 0;
-        valeur.textContent = q;
-        moins.disabled = q === 0;
-        plus.disabled = n >= boite.taille;
-      });
-    }
-    function changer(id, d) {
-      choisies.set(id, Math.max(0, (choisies.get(id) || 0) + d));
-      maj();
-    }
-
-    const cartes = cat.produits.map((p) => {
-      const moins = el('button', { type: 'button', text: '−', 'aria-label': 'Retirer : ' + p.nom, onclick: () => changer(p.id, -1) });
-      const plus = el('button', { type: 'button', text: '+', 'aria-label': 'Ajouter : ' + p.nom, onclick: () => changer(p.id, 1) });
-      const valeur = el('span', { class: 'prix' });
-      commandes.push({ id: p.id, moins, plus, valeur });
-      return el('article', { class: 'carte' },
-        remplirPhoto(el('div', { class: 'photo' }), p.id, p.nom),
-        el('div', { class: 'carte-corps' }, el('h3', { text: p.nom }), el('div', { class: 'quantite' }, moins, valeur, plus)));
+    const bouton = el('button', {
+      type: 'button', class: 'btn', text: 'Ajouter au panier',
+      onclick: () => {
+        const vide = listes.find((l) => !l.value);
+        if (vide) {
+          vide.setCustomValidity('Choisissez une saveur.');
+          vide.reportValidity();
+          vide.addEventListener('change', () => vide.setCustomValidity(''), { once: true });
+          return;
+        }
+        const comptes = new Map();
+        listes.forEach((l) => comptes.set(l.value, (comptes.get(l.value) || 0) + 1));
+        ajouter({ nom: boite.nom, detail: [...comptes].map(([n, q]) => `${q} × ${n}`).join(', '), prix: boite.prix });
+        listes.forEach((l) => { l.value = ''; });
+      }
     });
 
-    bouton.addEventListener('click', () => {
-      const detail = cat.produits.filter((p) => choisies.get(p.id))
-        .map((p) => `${choisies.get(p.id)} × ${p.nom}`).join(', ');
-      ajouter({ nom: boite.nom, detail, prix: boite.prix });
-      choisies.clear();
-      maj();
-    });
+    return carteUnique(boite.photo, boite.nom,
+      el('p', { class: 'prix', text: `${argent(boite.prix)} / ${boite.taille} crêpes` }),
+      ...listes.map((l, i) => el('label', { text: `Crêpe ${i + 1}` }, l)),
+      bouton);
+  }
 
+  // Un seul produit, plusieurs saveurs (quatre-quarts)
+  function sectionUnique(cat) {
+    const prix = el('p', { class: 'prix' });
+    const liste = el('select', {},
+      ...cat.produits.map((p, i) => el('option', { value: i, text: `${p.nom.replace(cat.unique.nom + ' ', '').replace(/^./, (l) => l.toUpperCase())} : ${argent(p.prix)}` })));
+    const maj = () => { prix.textContent = argent(cat.produits[liste.value].prix); };
+    liste.addEventListener('change', maj);
     maj();
-    return [el('div', { class: 'boite' }, el('div', {}, etat, resume), bouton), el('div', { class: 'grille' }, ...cartes)];
+    const bouton = el('button', {
+      type: 'button', class: 'btn', text: 'Ajouter au panier',
+      onclick: () => {
+        const p = cat.produits[liste.value];
+        ajouter({ nom: p.nom, detail: '', prix: p.prix });
+      }
+    });
+    return carteUnique(cat.unique.photo, cat.unique.nom, prix, el('label', { text: 'Saveur' }, liste), bouton);
   }
 
   CATEGORIES.forEach((cat) => {
     $('#nav-categories').append(el('a', { href: '#' + cat.id, text: `${cat.titre} (${cat.produits.length})` }));
+    const contenu = cat.boite ? sectionBoite(cat)
+      : cat.unique ? sectionUnique(cat)
+      : el('div', { class: 'grille' }, ...cat.produits.map(carte));
     $('#menu').append(el('section', { class: 'categorie', id: cat.id },
-      el('h2', { text: cat.titre }), el('p', { text: cat.texte }),
-      ...(cat.boite ? sectionBoite(cat) : [el('div', { class: 'grille' }, ...cat.produits.map(carte))])));
+      el('h2', { text: cat.titre }), el('p', { text: cat.texte }), contenu));
   });
 
   // La barre de catégories se colle juste sous l'en-tête

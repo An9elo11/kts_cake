@@ -37,7 +37,7 @@
       titre: 'Crêpes panées',
       texte: '3 crêpes pour 15 $. Mélangez les saveurs comme vous voulez.',
       // boîte à composer : le client choisit `taille` crêpes
-      boite: { nom: 'Boîte de crêpes panées', prix: 15, taille: 3 },
+      boite: { nom: 'Boîte de crêpes panées', prix: 15, taille: 3, photo: 'panee' },
       produits: [
         ['panee-fromage-jambon', 'Fromage et jambon'],
         ['panee-jambon', 'Jambon'],
@@ -77,6 +77,8 @@
       id: 'quatre-quarts',
       titre: 'Quatre-quarts',
       texte: 'Le gâteau moelleux pour le café ou le goûter.',
+      // une seule carte : le client choisit la saveur dans une liste
+      unique: { nom: 'Quatre-quarts', photo: 'quatre-quarts' },
       produits: [
         { id: 'quatre-quarts-vanille', nom: 'Quatre-quarts vanille', prix: 15 },
         { id: 'quatre-quarts-chocolat', nom: 'Quatre-quarts chocolat', prix: 17 },

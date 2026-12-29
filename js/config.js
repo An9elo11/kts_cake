@@ -5,7 +5,7 @@ window.CONFIG = {
   // Adresse qui reçoit les commandes et les demandes
   courriel: '',
   // Adresse (ou numéro) pour les virements Interac
-  interac: '',
+  interac: '514 863-2277',
   // Liens complets ; laisser vide pour masquer
   instagram: '',
   tiktok: '',
