@@ -3,7 +3,7 @@
 // ═══════════════════════════════════════════
 window.CONFIG = {
   // Adresse qui reçoit les commandes et les demandes
-  courriel: '',
+  courriel: 'Kellyjanemfenjoutchamba@gmail.com',
   // Adresse (ou numéro) pour les virements Interac
   interac: '514 863-2277',
   // Liens complets ; laisser vide pour masquer
@@ -12,8 +12,8 @@ window.CONFIG = {
   // EmailJS (https://www.emailjs.com) : envoi automatique sans serveur.
   // Le gabarit doit utiliser les variables : {{sujet}} {{nom}} {{email}} {{message}}
   emailjs: {
-    serviceId: '',
-    templateId: '',
-    publicKey: ''
+    serviceId: 'service_xiosbkr',
+    templateId: 'template_kparbg5',
+    publicKey: 'J4ok7J73lsWR0jXch'
   }
 };

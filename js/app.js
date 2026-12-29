@@ -14,7 +14,8 @@
     return e;
   }
 
-  const argent = (n) => n + ' $';
+  const argent = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ',')) + ' $';
+  const TAUX_DEPOT = 0.4;
 
   // ── Photos : img/produits/<id>.jpg, sinon emplacement vide ──
   function remplirPhoto(zone, id, alt) {
@@ -62,6 +63,12 @@
       choix = el('select', { 'aria-label': 'Taille, ' + p.nom },
         ...p.tailles.map((t, i) => el('option', { value: i, text: `${t.nom} : ${t.aPartirDe ? 'dès ' : ''}${argent(t.prix)}` })));
       prix.textContent = `${p.tailles[0].nom === 'Petit' ? 'Dès 10 $' : 'Dès ' + argent(p.tailles[0].prix)}`;
+    } else if (p.formats) {
+      choix = el('select', { 'aria-label': 'Fourrées ou coulis, ' + p.nom },
+        ...p.formats.map((o, i) => el('option', { value: i, text: `${o.nom} : ${argent(o.prix)}` })));
+      const majPrix = () => prix.replaceChildren(argent(p.formats[choix.value].prix), el('small', { text: ' / ' + p.unite }));
+      choix.addEventListener('change', majPrix);
+      majPrix();
     } else {
       prix.append(argent(p.prix), p.unite ? el('small', { text: ' / ' + p.unite }) : '');
       if (p.option) {
@@ -97,6 +104,9 @@
           }
           ajouter({ nom: p.nom, detail: [t.nom, note].filter(Boolean).join(', '), prix: t.prix, estime: !!t.aPartirDe });
           precision.value = '';
+        } else if (p.formats) {
+          const o = p.formats[choix.value];
+          ajouter({ nom: p.nom, detail: `${p.unite}, ${o.nom.toLowerCase()}`, prix: o.prix });
         } else {
           ajouter({ nom: p.nom, detail: [p.unite, choix && choix.value].filter(Boolean).join(', '), prix: p.prix });
         }
@@ -191,6 +201,13 @@
     return `Total${estime ? ' estimé, à partir de' : ''} : ${argent(somme)}`;
   }
 
+  // Dépôt de garantie, arrondi au cent
+  function texteDepot() {
+    const { somme, estime } = totaux();
+    const depot = Math.round(somme * TAUX_DEPOT * 100) / 100;
+    return `Dépôt de garantie (40 %)${estime ? ' estimé, à partir de' : ''} : ${argent(depot)}`;
+  }
+
   function dessinerPanier() {
     $('#lignes').replaceChildren(...panier.map((l, i) => el('li', {},
       el('div', { class: 'info' }, el('strong', { text: `${l.qte} × ${l.nom}` }), el('small', { text: l.detail })),
@@ -198,7 +215,9 @@
       el('button', { type: 'button', text: 'Retirer', 'aria-label': 'Retirer ' + l.nom, onclick: () => { panier.splice(i, 1); sauver(); dessinerPanier(); } })
     )));
     formCommande.hidden = panier.length === 0;
-    $('#total').textContent = panier.length ? texteTotal() : 'Votre panier est vide.';
+    $('#total').replaceChildren(...(panier.length
+      ? [texteTotal(), el('br'), texteDepot()]
+      : ['Votre panier est vide.']));
   }
 
   $('#ouvrir-panier').addEventListener('click', () => {
@@ -264,6 +283,7 @@
       message: [
         ...panier.map((l) => `${l.qte} × ${l.nom} ${l.detail ? `(${l.detail}) ` : ''}: ${l.estime ? 'dès ' : ''}${argent(l.prix * l.qte)}`),
         texteTotal() + (d.mode === 'Livraison' ? ' (frais de livraison à confirmer)' : ''),
+        texteDepot() + (d.mode === 'Livraison' ? ' (avant frais de livraison)' : ''),
         '',
         `Client : ${d.prenom} ${d.nom}`, `Courriel : ${d.email}`, `Téléphone : ${d.tel}`,
         `Date : ${d.date}`, `Réception : ${d.mode}`,
@@ -280,8 +300,11 @@
       boite.replaceChildren(
         el('h3', { text: 'Merci, votre commande est envoyée !' }),
         el('p', { text: texteTotal() }),
-        el('p', { text: attendre ? 'Attendez notre confirmation du montant final avant de payer.' : 'Vous pouvez maintenant payer par Interac.' }),
-        CONFIG.interac ? el('p', { text: `Virement Interac à ${CONFIG.interac}. En message : votre nom et la date de la commande.` })
+        el('p', { class: 'prix', text: texteDepot() }),
+        el('p', { text: attendre
+          ? 'Des frais de livraison ou un prix final restent à préciser : attendez notre confirmation du montant avant d’envoyer le dépôt.'
+          : 'Envoyez le dépôt pour confirmer votre commande.' }),
+        CONFIG.interac ? el('p', { text: `Virement Interac au ${CONFIG.interac}. En message : votre nom et la date de la commande.` })
           : el('p', { text: 'Les instructions de paiement vous seront envoyées.' })
       );
       panier = [];

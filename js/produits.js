@@ -15,11 +15,12 @@
     {
       id: 'crepes',
       titre: 'Crêpes',
-      texte: 'Vendues par 10. Nature à 15 $, fourrées à 20 $.',
+      texte: 'Vendues par 10. Nature ou avec coulis à 15 $, fourrées à 20 $.',
       produits: [
         { id: 'crepe-nature', nom: 'Crêpes nature', prix: 15, unite: '10 crêpes',
           option: { label: 'Version', choix: ['Nature', 'Sucrée', 'Sans sucre ajouté'] } },
-        ...garnitures.map(([id, nom]) => ({ id: 'crepe-' + id, nom: 'Crêpes ' + nom, prix: 20, unite: '10 crêpes' }))
+        ...garnitures.map(([id, nom]) => ({ id: 'crepe-' + id, nom: 'Crêpes ' + nom, unite: '10 crêpes',
+          formats: [{ nom: 'Fourrées', prix: 20 }, { nom: 'Coulis', prix: 15 }] }))
       ]
     },
     {
