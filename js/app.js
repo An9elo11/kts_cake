@@ -239,6 +239,27 @@
   const aujourdhui = new Date(maintenant - maintenant.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   document.querySelectorAll('input[type=date]').forEach((c) => { c.min = aujourdhui; });
 
+  // Heures offertes : 8 h à 21 h, sauf le dimanche (14 h à 21 h)
+  const champDate = formCommande.elements.date;
+  const champHeure = formCommande.elements.heure;
+
+  function majHeures() {
+    const jour = champDate.value;
+    const choisie = champHeure.value;
+    champHeure.replaceChildren(el('option', { value: '', text: jour ? 'Choisir une heure…' : 'Choisissez d’abord la date' }));
+    if (!jour) return;
+
+    const dimanche = new Date(jour + 'T12:00').getDay() === 0;
+    for (let m = (dimanche ? 14 : 8) * 60; m <= 21 * 60; m += 30) {
+      const heure = `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
+      champHeure.append(el('option', { value: heure, text: heure }));
+    }
+    // garde l'heure déjà choisie si elle reste permise
+    if ([...champHeure.options].some((o) => o.value === choisie)) champHeure.value = choisie;
+  }
+  champDate.addEventListener('change', majHeures);
+  majHeures();
+
   // ── Envoi : EmailJS si configuré, sinon courriel préparé ──
   async function envoyer(params) {
     const { serviceId, templateId, publicKey } = CONFIG.emailjs;
@@ -298,13 +319,18 @@
       const attendre = totaux().estime || mode.value === 'Livraison';
       const boite = $('#confirmation');
       boite.replaceChildren(
-        el('h3', { text: 'Merci, d\'avoir commandé chez KT\'s Cake ! Nous vous recontacterons dans les plus brefs délais pour confirmer votre commande avec vous.' }),
-        el('p', { text: texteTotal() }),
-        el('p', { class: 'prix', text: texteDepot() }),
+        el('h3', { text: 'Merci d’avoir commandé chez KT’s Cake !' }),
+        el('p', { text: 'Nous vous recontacterons dans les plus brefs délais pour confirmer les détails avec vous.' }),
+        el('div', { class: 'recap' },
+          el('p', { text: texteTotal() }),
+          el('p', { class: 'prix', text: texteDepot() })),
         el('p', { text: attendre
-          ? 'Des frais de livraison ou un prix final restent à préciser : attendez notre confirmation du montant avant d’envoyer le dépôt.'
-          : 'Envoyez le dépôt pour confirmer votre commande.' }),
-        CONFIG.interac ? el('p', { text: `Virement Interac au ${CONFIG.interac}. En message : votre nom et la date de la commande.` })
+            ? 'Attendez notre confirmation du montant final avant d’envoyer le dépôt.'
+            : 'Envoyez le dépôt pour confirmer votre commande.' }),
+        CONFIG.interac
+          ? el('p', { class: 'interac' },
+            'Virement Interac au ', el('strong', { text: CONFIG.interac }),
+            el('br'), 'En message : votre nom et la date de la commande.')
           : el('p', { text: 'Les instructions de paiement vous seront envoyées.' })
       );
       panier = [];
@@ -313,6 +339,7 @@
       $('#total').textContent = '';
       formCommande.reset();
       mode.dispatchEvent(new Event('change'));
+      majHeures();
       boite.hidden = false;
     });
   });
